@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/efschu/fLLiper-free/schema/projection-manifest.schema.json",
+  "title": "fLLiper-free projection manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "projection",
+    "model",
+    "calibration",
+    "layers",
+    "artifacts"
+  ],
+  "properties": {
+    "format_version": { "const": 1 },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tap_point", "compute_dtype", "default_strength"],
+      "properties": {
+        "tap_point": { "const": "post_layer_residual_v1" },
+        "compute_dtype": { "const": "float32" },
+        "default_strength": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecture",
+        "hidden_size",
+        "layer_count",
+        "base_model_digest",
+        "chat_template_digest"
+      ],
+      "properties": {
+        "architecture": { "type": "string", "minLength": 1 },
+        "hidden_size": { "type": "integer", "minimum": 1 },
+        "layer_count": { "type": "integer", "minimum": 1 },
+        "base_model_digest": { "$ref": "#/$defs/digest" },
+        "chat_template_digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "target_dataset_digest",
+        "control_dataset_digest",
+        "neutral_dataset_digest",
+        "neutral_components"
+      ],
+      "properties": {
+        "method": { "const": "paired-mean-difference-neutral-pca-v1" },
+        "target_dataset_digest": { "$ref": "#/$defs/digest" },
+        "control_dataset_digest": { "$ref": "#/$defs/digest" },
+        "neutral_dataset_digest": { "$ref": "#/$defs/digest" },
+        "neutral_components": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["layer", "tensor", "directions", "validated_formats"],
+        "properties": {
+          "layer": { "type": "integer", "minimum": 0 },
+          "tensor": { "type": "string", "pattern": "^layer_[0-9]{6}$" },
+          "directions": { "type": "integer", "minimum": 1 },
+          "validated_formats": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "bf16",
+                "fp16",
+                "fp8",
+                "int8",
+                "nvfp4",
+                "exl3",
+                "mxfp4",
+                "mxfp8",
+                "gguf",
+                "other"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tensor_file", "tensor_sha256"],
+      "properties": {
+        "tensor_file": { "const": "directions.safetensors" },
+        "tensor_sha256": { "$ref": "#/$defs/digest" }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}
