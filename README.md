@@ -23,15 +23,18 @@ separate concerns: packed weights and their scales are never edited.
 
 1. [`docs/specification.md`](docs/specification.md) — mathematics, runtime
    semantics, distributed execution, graphs, and implementation phases.
-2. [`docs/calibration.md`](docs/calibration.md) — offline direction extraction
+2. [`docs/switching.md`](docs/switching.md) — three detailed architectures for
+   switching profiles without re-prefill: cache-invariant readout projection,
+   mixed-history soft switching, and dual-track state.
+3. [`docs/calibration.md`](docs/calibration.md) — offline direction extraction
    and validation.
-3. [`docs/artifact-format.md`](docs/artifact-format.md) — portable map format
+4. [`docs/artifact-format.md`](docs/artifact-format.md) — portable map format
    and compatibility rules.
-4. [`docs/formats.md`](docs/formats.md) — BF16, FP16, FP8, INT8, NVFP4, EXL3,
+5. [`docs/formats.md`](docs/formats.md) — BF16, FP16, FP8, INT8, NVFP4, EXL3,
    MXFP4, MXFP8, and GGUF integration requirements.
-5. [`docs/testing.md`](docs/testing.md) — unit, distributed, format, and
+6. [`docs/testing.md`](docs/testing.md) — unit, distributed, format, and
    quality acceptance tests.
-6. [`schema/projection-manifest.schema.json`](schema/projection-manifest.schema.json)
+7. [`schema/projection-manifest.schema.json`](schema/projection-manifest.schema.json)
    — machine-readable manifest schema.
 
 ## Initial implementation scope

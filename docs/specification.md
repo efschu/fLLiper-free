@@ -10,6 +10,11 @@ semantics match.
 Version 1 optimizes for correctness and auditability. Kernel fusion and
 per-request control are explicit later work.
 
+Dynamic alternatives are specified separately in `switching.md`. That design
+proposal covers cache-invariant readout projection, mixed-history soft
+switching, and dual-track state without changing the fixed-strength version-1
+contract.
+
 ## 2. Mathematical contract
 
 For token activation row vector $x\in\mathbb{R}^{1\times d}$, layer basis

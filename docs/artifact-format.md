@@ -13,6 +13,11 @@ Optional human-readable validation reports may sit beside them but are not
 runtime inputs. The format uses JSON and safetensors; it requires no pickle and
 contains no executable code.
 
+The normative version-1 schema currently permits only
+`post_layer_residual_v1`. The proposed `readout_hidden_v1` layout for dynamic
+cache-invariant switching requires the schema extension described in
+`switching.md`; existing post-layer maps must not be relabeled as readout maps.
+
 ## 2. Tensor encoding
 
 Each selected layer has one FP32 tensor named `layer_NNNNNN`, where `NNNNNN` is
